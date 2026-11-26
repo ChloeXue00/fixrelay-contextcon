@@ -4,6 +4,8 @@ FixRelay is a ContextCon Agentic Support prototype. A support agent works a new 
 
 All products, tickets and policies in the repository are synthetic. The workbench suggests support actions for review. It cannot change a customer account or send a message.
 
+[Watch the 36-second Meko Local walkthrough](https://github.com/ChloeXue00/fixrelay-contextcon/releases/tag/v0.1.0).
+
 ## Start the workbench
 
 Use Node.js 22 or newer. There are no npm dependencies.

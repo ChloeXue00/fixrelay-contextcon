@@ -1,0 +1,71 @@
+{
+  "observedAt": "2026-11-26T12:29:17.905Z",
+  "contextMode": "meko-local",
+  "model": "fixture routes",
+  "indexing": "completed",
+  "origin": {
+    "ticketId": "FR-001",
+    "agent": "Agent A",
+    "traceId": "443a8ffa20825e27250ff9ef551c0052",
+    "metrics": {
+      "elapsedMs": 478.98,
+      "tokens": null,
+      "steps": 4
+    }
+  },
+  "reuse": {
+    "ticketId": "FR-002",
+    "agent": "Agent B",
+    "traceId": "9cb22e621d4a8ca69dd2c61f0d13b377",
+    "source": {
+      "ticketId": "FR-001",
+      "agent": "Agent A",
+      "summary": "CSV dates differ from the dashboard",
+      "approvedAt": "2026-11-26T12:29:17.363Z",
+      "memoryId": "403c4b82-3eb2-4ef6-86bd-ee8ecf98574e"
+    },
+    "metrics": {
+      "elapsedMs": 214.89,
+      "tokens": null,
+      "steps": 3
+    }
+  },
+  "guard": {
+    "different": "FR-031",
+    "ambiguous": "FR-033",
+    "outcomes": [
+      "review",
+      "review"
+    ]
+  },
+  "benchmark": {
+    "mode": "meko-local",
+    "model": "rules",
+    "cases": 36,
+    "compared": 24,
+    "first": {
+      "count": 24,
+      "elapsedMs": 0.7200000000000001,
+      "tokens": null,
+      "steps": 96,
+      "correct": 24,
+      "tokenSamples": 0
+    },
+    "repeat": {
+      "count": 24,
+      "elapsedMs": 6170.020000000001,
+      "tokens": null,
+      "steps": 72,
+      "correct": 24,
+      "tokenSamples": 0
+    },
+    "guard": {
+      "count": 6,
+      "elapsedMs": 434.48999999999995,
+      "tokens": null,
+      "steps": 20,
+      "correct": 6,
+      "tokenSamples": 0
+    }
+  }
+}

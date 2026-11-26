@@ -75,7 +75,13 @@ fi
 cd "$project_dir"
 attempt=0
 while test "$attempt" -lt 75; do
-  if "$binary" token --data-dir "$data_dir" --json 2>/dev/null | node --input-type=module -e '
+  if "$binary" status --data-dir "$data_dir" --json 2>/dev/null | node --input-type=module -e '
+      import { readFileSync } from "node:fs";
+      try {
+        const reply = JSON.parse(readFileSync(0, "utf8"));
+        process.exitCode = reply.running && reply.context_engine?.state === "ready" && reply.port === Number(process.argv[1]) ? 0 : 1;
+      } catch { process.exitCode = 1; }' "$port" &&
+    "$binary" token --data-dir "$data_dir" --json 2>/dev/null | node --input-type=module -e '
       import { readFileSync } from "node:fs";
       try {
         const reply = JSON.parse(readFileSync(0, "utf8"));
