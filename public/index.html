@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="FixRelay support workbench for verified, reusable resolutions.">
+  <title>FixRelay | Support workbench</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workbench">Skip to workbench</a>
+  <header class="topbar">
+    <div class="container navigation">
+      <a class="brand" href="/" aria-label="FixRelay home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        FixRelay
+      </a>
+      <nav class="nav-links" aria-label="Workbench navigation">
+        <a href="#workbench">Workbench</a>
+        <a href="#benchmark">Benchmark</a>
+      </nav>
+      <span id="connection" class="connection" aria-live="polite"><span class="connection-dot"></span><span id="connection-label">Connecting</span></span>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="main-title">
+    <div class="container hero-inner">
+      <div>
+        <h1 id="main-title">Support resolution desk</h1>
+        <p>Resolve a ticket, approve the fix, and check whether a second agent can reuse it.</p>
+      </div>
+      <section class="handoff" aria-label="Shared resolution workflow">
+        <div class="handoff-end"><span class="avatar">A</span><span>Agent A</span></div>
+        <span class="handoff-line" aria-hidden="true"></span>
+        <div class="handoff-center"><span class="memory-mark" aria-hidden="true"></span><span>Approved memory</span></div>
+        <span class="handoff-line" aria-hidden="true"></span>
+        <div class="handoff-end"><span class="avatar avatar-b">B</span><span>Agent B</span></div>
+      </section>
+    </div>
+  </section>
+
+  <main class="container workspace" id="workbench">
+    <p id="announcement" class="announcement" role="status" hidden></p>
+    <div class="workbench">
+      <section class="panel ticket-panel" aria-labelledby="ticket-heading">
+        <header class="panel-heading">
+          <div><span class="section-label">Queue</span><h2 id="ticket-heading">Support tickets</h2></div>
+          <span id="ticket-count" class="quiet-pill" hidden></span>
+        </header>
+        <label class="input-label" for="ticket-select">Select a synthetic ticket</label>
+        <select id="ticket-select" disabled><option>Loading tickets…</option></select>
+
+        <article class="ticket" id="ticket" hidden>
+          <div class="ticket-meta">
+            <span class="mono" id="ticket-id"></span>
+            <span class="quiet-pill" id="ticket-product"></span>
+          </div>
+          <h3 id="ticket-summary"></h3>
+          <p id="ticket-body"></p>
+          <footer class="ticket-assignment">
+            <div class="assignment">
+              <span id="ticket-avatar" class="avatar" aria-hidden="true"></span>
+              <div><span class="input-label">Assigned to</span><strong id="ticket-agent"></strong></div>
+            </div>
+            <button type="button" id="resolve" class="button button-primary">Run triage <span aria-hidden="true">↗</span></button>
+          </footer>
+        </article>
+        <p id="queue-empty" class="muted-text" hidden></p>
+        <div class="suggestion" id="followup" hidden>
+          <div><span class="section-label">Try the handoff</span><strong id="followup-ticket"></strong></div>
+          <button type="button" id="followup-button" class="button button-secondary">Open follow-up <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="result-heading">
+        <header class="panel-heading">
+          <div><span class="section-label">Decision</span><h2 id="result-heading">Resolution and trace</h2></div>
+          <span id="run-outcome" class="outcome" hidden></span>
+        </header>
+        <div class="empty-state" id="run-empty">
+          <span class="trace-placeholder" aria-hidden="true"><span></span><span></span><span></span></span>
+          <h3>Run the selected ticket</h3>
+          <p>View the lookup, the suggested fix or escalation, and the evidence behind the decision.</p>
+        </div>
+        <div id="run-content" hidden>
+          <p class="run-meta"><span id="run-agent"></span><span id="run-mode"></span></p>
+          <p class="resolution" id="run-resolution"></p>
+          <ul id="run-warnings" class="run-warnings" hidden></ul>
+          <aside id="canonical" class="canonical" hidden>
+            <span class="section-label">Canonical fix for approval</span>
+            <p id="canonical-fix"></p>
+          </aside>
+
+          <aside class="citation" id="citation" aria-label="Approved resolution source" hidden>
+            <span id="citation-avatar" class="avatar avatar-approval" aria-hidden="true"></span>
+            <div><span class="section-label">Approved resolution source</span><strong id="citation-summary"></strong><span id="citation-meta"></span></div>
+          </aside>
+          <div id="approval" class="approval" hidden>
+            <div><strong>Approve the verified fix</strong><p>Save the resolution so other agents can retrieve it.</p></div>
+            <button id="approve" type="button" class="button button-secondary">Approve &amp; share</button>
+          </div>
+          <p id="approval-result" class="approval-result" hidden></p>
+
+          <details id="trace" class="trace" open>
+            <summary><span>Decision trace</span><span class="quiet-pill" id="trace-count"></span></summary>
+            <ol id="trace-steps" class="trace-list"></ol>
+            <p id="trace-ref" class="trace-ref" hidden></p>
+          </details>
+          <dl class="run-stats">
+            <div><dt>Elapsed</dt><dd id="metric-time"></dd></div>
+            <div><dt>Model tokens</dt><dd id="metric-tokens"></dd></div>
+            <div><dt>Steps</dt><dd id="metric-steps"></dd></div>
+          </dl>
+        </div>
+      </section>
+    </div>
+
+    <section id="benchmark" class="panel benchmark" aria-labelledby="benchmark-heading">
+      <header class="panel-heading">
+        <div><span class="section-label">Evaluation</span><h2 id="benchmark-heading">First pass vs. repeat</h2></div>
+        <button id="run-benchmark" type="button" class="button button-secondary" disabled>Run benchmark <span aria-hidden="true">↗</span></button>
+      </header>
+      <p class="muted-text" id="benchmark-note">Compare resolution time, model tokens, and workflow steps on synthetic tickets.</p>
+      <div class="benchmark-output" id="benchmark-output" hidden>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark results">
+          <table>
+            <thead><tr><th scope="col">Scenario</th><th scope="col">Cases</th><th scope="col">Elapsed</th><th scope="col">Model tokens</th><th scope="col">Steps</th><th scope="col">Correct</th></tr></thead>
+            <tbody id="benchmark-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer"><span>FixRelay</span><span>Synthetic support tickets</span></footer>
+</body>
+</html>
