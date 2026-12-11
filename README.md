@@ -1,6 +1,6 @@
 # FixRelay
 
-FixRelay is a ContextCon Agentic Support prototype. A support agent works a new issue, a reviewer approves the verified fix, and another agent can reuse it in a new session with the original ticket, agent, approval timestamp and memory trace.
+FixRelay is a support memory workbench prototype. A support agent works a new issue, a reviewer approves the verified fix, and another agent can reuse it in a new session with the original ticket, agent, approval timestamp and memory trace.
 
 All products, tickets and policies in the repository are synthetic. The workbench suggests support actions for review. It cannot change a customer account or send a message.
 
@@ -71,5 +71,3 @@ The fixture set contains 36 tickets over six repeating symptom families, eight i
 - **Tokens:** The optional model reports prompt and generated token counts. Unavailable counts remain unmeasured. Meko's reported token savings are not substituted for measured model usage.
 
 Synthetic fixtures and the set of demo routes cover the defined cases. They cannot establish quality or savings on operational customer data.
-
-[ContextCon challenge and submission rules](https://www.hackerearth.com/lp/challenges/contextcon#challenge-2)
